@@ -25,7 +25,7 @@ function NetworkField() {
   const links = useMemo(() => nodes.flatMap((node, i) => {
     const nearest = nodes.map((other, j) => ({ j, d: new THREE.Vector3(...node.position).distanceTo(new THREE.Vector3(...other.position)) }))
       .filter(({ j, d }) => j > i && d < 1.02).slice(0, 3);
-    return nearest.map(({ j }) => [node.position, nodes[j].position] as [THREE.Vector3 | [number, number, number], THREE.Vector3 | [number, number, number]]);
+    return nearest.map(({ j }) => [node.position, nodes[j].position] as [[number, number, number], [number, number, number]]);
   }), [nodes]);
 
   useFrame(({ clock }) => {
