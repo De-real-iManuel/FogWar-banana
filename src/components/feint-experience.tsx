@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Activity, ShieldCheck, Fingerprint, Network, Github, Menu, X } from "lucide-react";
+import Image from "next/image";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, Menu, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { FeintMark } from "./feint-mark";
 
@@ -57,7 +58,7 @@ function Marquee() {
         <div className="trust-top"><span>Built at the intersection of cryptography and autonomous systems</span><span>Open standards · Verifiable execution</span></div>
         <div className="marquee-window" aria-label="Feint technology ecosystem">
           <div className="marquee-track" aria-hidden="true">
-            {[0, 1].map((group) => <div className="marquee-group" key={group}>{items.map((item, index) => <div className="marquee-item" key={item + index}><i className="marquee-dot" />{item}</div>)}</div>)}
+            {[0, 1].map((group) => <div className="marquee-group" key={group}>{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : <i className="marquee-dot" />}{item}</div>)}</div>)}
           </div>
         </div>
       </div>
