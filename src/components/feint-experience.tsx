@@ -27,8 +27,8 @@ const useCases = [
   ["03", "Private financial execution", "Verify constrained execution and valid state transitions without disclosing proprietary strategy."]
 ];
 
-function Brand() {
-  return <Link href="/" className="brand-lockup" aria-label="Feint home"><FeintMark /><span>feint</span></Link>;
+function Brand({ inverse = false }: { inverse?: boolean }) {
+  return <Link href="/" className="brand-lockup" aria-label="Feint home"><FeintMark inverse={inverse} /><span>feint</span></Link>;
 }
 
 function Navigation() {
@@ -110,7 +110,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
-          <div className="footer-brand"><Brand /><p>Independent evidence for autonomous execution. Without exposing what should remain private.</p><span className="footer-status"><i /> Building the verification layer</span></div>
+          <div className="footer-brand"><Brand inverse /><p>Independent evidence for autonomous execution. Without exposing what should remain private.</p><span className="footer-status"><i /> Building the verification layer</span></div>
           <div className="footer-column"><h4>Explore</h4><div className="footer-links"><a href="#approach">The problem</a><a href="#architecture">How Feint works</a><a href="#benchmark">Benchmark</a><a href="#use-cases">Use cases</a></div></div>
           <div className="footer-column"><h4>Technology</h4><div className="footer-links"><a href="https://bittensor.com/" target="_blank" rel="noreferrer">Bittensor <ArrowUpRight size={11} /></a><a href="https://noir-lang.org/" target="_blank" rel="noreferrer">Noir <ArrowUpRight size={11} /></a><a href="https://zkproof.org/" target="_blank" rel="noreferrer">ZKProof <ArrowUpRight size={11} /></a><a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer">Rust <ArrowUpRight size={11} /></a></div></div>
           <div className="footer-column"><h4>Follow the ecosystem</h4><div className="footer-links"><a href="https://x.com/opentensor" target="_blank" rel="noreferrer">Bittensor on X <ArrowUpRight size={11} /></a><a href="https://x.com/NoirLang" target="_blank" rel="noreferrer">Noir on X <ArrowUpRight size={11} /></a><a href="https://x.com/zkproof" target="_blank" rel="noreferrer">ZKProof on X <ArrowUpRight size={11} /></a><a href="https://github.com/De-real-iManuel" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={11} /></a><a href="mailto:hello@usefeint.com">Contact Feint <ArrowUpRight size={11} /></a></div></div>
