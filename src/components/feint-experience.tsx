@@ -3,29 +3,31 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, Menu, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, Menu, X, Fingerprint, LockKeyhole, ScanEye, Workflow } from "lucide-react";
 import { useMemo, useState } from "react";
 import { FeintMark } from "./feint-mark";
 
-const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false, loading: () => <div className="scene-loading" /> });
+const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false, loading: () => <div className="scene-loading"><span>INITIALISING EXECUTION FIELD</span></div> });
 
-const ecosystem = ["Bittensor", "Noir", "Zero Knowledge", "Rust", "BN254", "Autonomous Systems"];
+const ecosystem = ["Bittensor", "Noir", "Zero Knowledge", "Rust", "zkVerify", "BN254"];
 const problemRows = [
-  ["01", "Execution without evidence", "An agent can complete an action, but the systems around it may have no independent proof that the action respected its constraints."],
-  ["02", "Privacy versus accountability", "Publishing internal prompts, weights, strategies or customer data is not an acceptable price for establishing trust."],
-  ["03", "Identity without independence", "A crowd of agent identities can conceal a small number of coordinated actors. Identity counts alone do not establish behavioural diversity."]
+  ["01", "An action is not evidence", "A model can report that it followed a policy. A log can record that it called a tool. Neither independently proves that the transition was valid or that the constraints were respected."],
+  ["02", "Verification should not expose the witness", "The evidence should travel without forcing teams to publish model weights, prompts, reward functions, private strategies, customer records or other sensitive execution data."],
+  ["03", "Twenty identities can still be one actor", "Permissionless systems need to reason about behavioural independence, not just wallet counts. Coordinated or cloned participants can distort incentives while appearing to be separate contributors."]
 ];
 const steps = [
-  ["01", "Commit the execution state", "Bind the previous state, proposed action and resulting state into cryptographic commitments."],
-  ["02", "Prove the constraints", "Noir circuits express the rules that must hold while private witness data stays private."],
-  ["03", "Verify independently", "A verifier checks the proof and the relevant execution binding without receiving proprietary internals."],
-  ["04", "Settle the outcome", "Accept valid transitions and expose a verifiable receipt for downstream systems."]
+  ["01", "Bind the state", "Poseidon commitments bind the relevant prior state, action and resulting state into a compact cryptographic reference."],
+  ["02", "Prove the rules", "Noir circuits encode the constraints that must hold. The private witness stays with the prover; the proof carries the claim."],
+  ["03", "Verify the proof", "A Rust verification path checks the proof and its commitment binding independently of the agent that produced it."],
+  ["04", "Evaluate the behaviour", "The subnet can reason about valid execution and behavioural diversity before outcomes feed into its incentive and settlement logic."]
 ];
 const useCases = [
-  ["01", "Agent policy enforcement", "Prove that autonomous systems stayed within budgets, permissions and execution guardrails."],
-  ["02", "Subnet integrity", "Measure behavioural diversity and make coordinated or cloned miner behaviour more costly."],
-  ["03", "Private financial execution", "Verify constrained execution and valid state transitions without disclosing proprietary strategy."]
+  ["01", "Agent guardrails", "Give autonomous agents verifiable boundaries around permissions, budgets, tool calls and state transitions — without publishing the internal policy or model."],
+  ["02", "Subnet anti-Sybil integrity", "Make it harder for one operator to gain influence through coordinated identities by evaluating behaviour, not simply counting registrations."],
+  ["03", "Private protocol execution", "Create independently checkable evidence for constrained execution while keeping proprietary strategies and sensitive inputs out of public view."]
 ];
+const archetypes = ["Bayesian Bluffer", "Ambush Predator", "Objective Rusher", "Counter-Intel Scout", "Adaptive Meta-Learner"];
+const agentPositions = [[2,1],[6,2],[11,1],[16,2],[4,4],[9,4],[14,4],[18,5],[1,7],[6,7],[11,7],[16,8],[3,10],[8,9],[13,10],[18,10],[5,5],[10,2],[15,6],[12,9]];
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return <Link href="/" className="brand-lockup" aria-label="Feint home"><FeintMark inverse={inverse} /><span>feint</span></Link>;
@@ -33,18 +35,19 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function Navigation() {
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
     <header className="site-nav">
       <div className="container nav-inner">
         <Brand />
         <nav className={open ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
-          <a href="#approach" onClick={() => setOpen(false)}>Approach</a>
-          <a href="#benchmark" onClick={() => setOpen(false)}>Benchmark</a>
-          <a href="#architecture" onClick={() => setOpen(false)}>Architecture</a>
-          <a href="#ecosystem" onClick={() => setOpen(false)}>Ecosystem</a>
+          <a href="#approach" onClick={close}>Why Feint</a>
+          <a href="#architecture" onClick={close}>Architecture</a>
+          <a href="#benchmark" onClick={close}>Benchmark</a>
+          <a href="#developers" onClick={close}>Developers</a>
         </nav>
-        <a className="nav-cta" href="mailto:hello@usefeint.com">Talk to Feint <ArrowUpRight size={14} /></a>
-        <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X /> : <Menu />}</button>
+        <a className="nav-cta" href="mailto:hello@usefeint.com">Talk to the team <ArrowUpRight size={14} /></a>
+        <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>
   );
@@ -55,10 +58,10 @@ function Marquee() {
   return (
     <section className="trust-strip" id="ecosystem">
       <div className="container">
-        <div className="trust-top"><span>Built at the intersection of cryptography and autonomous systems</span><span>Open standards · Verifiable execution</span></div>
+        <div className="trust-top"><span>Cryptography × autonomous systems × decentralised coordination</span><span>Core technologies and research context</span></div>
         <div className="marquee-window" aria-label="Feint technology ecosystem">
           <div className="marquee-track" aria-hidden="true">
-            {[0, 1].map((group) => <div className="marquee-group" key={group}>{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : <i className="marquee-dot" />}{item}</div>)}</div>)}
+            {[0, 1].map((group) => <div className="marquee-group" key={group}>{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : <i className={item === "Rust" ? "marquee-dot rust-dot" : item === "zkVerify" ? "marquee-dot zk-dot" : "marquee-dot"} />}{item}</div>)}</div>)}
           </div>
         </div>
       </div>
@@ -66,40 +69,61 @@ function Marquee() {
   );
 }
 
+function ArchitectureLayers() {
+  const layers = [
+    { icon: Fingerprint, tag: "01 / COMMITMENT", title: "Poseidon state binding", text: "Compact commitments bind the execution context so a proof is tied to the state transition it claims to validate." },
+    { icon: LockKeyhole, tag: "02 / PROOF", title: "Noir constraint circuits", text: "Application-specific rules are expressed as circuits. Sensitive witness values remain private while the proof exposes whether constraints hold." },
+    { icon: ScanEye, tag: "03 / VERIFICATION", title: "Rust verifier path", text: "A separate verification layer checks proof validity and commitment consistency instead of trusting the agent or its own reporting." },
+    { icon: Workflow, tag: "04 / COORDINATION", title: "Bittensor subnet incentives", text: "Adversarial evaluation and behavioural signals inform how independent participants are assessed within a decentralised network." }
+  ];
+  return (
+    <section className="layers-section" id="stack">
+      <div className="container">
+        <div className="layers-heading"><div><div className="eyebrow">Under the hood</div><h2 className="section-heading">Four layers. <em>One verifiable claim.</em></h2></div><p>Feint connects cryptographic evidence to adversarial evaluation. Each layer has a distinct responsibility; no single component is asked to be the source of truth for everything.</p></div>
+        <div className="layers-grid">{layers.map(({ icon: Icon, tag, title, text }) => <article className="layer-card" key={tag}><div className="layer-card-top"><span>{tag}</span><Icon size={19} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="layers-foot"><span>PRIVATE WITNESS</span><i /><span>PUBLIC COMMITMENT</span><i /><span>INDEPENDENT VERIFICATION</span><i /><span>NETWORK-LEVEL EVIDENCE</span></div>
+      </div>
+    </section>
+  );
+}
+
 function Arena() {
   const [selected, setSelected] = useState(0);
-  const agents = useMemo(() => [
-    { id: "UID 03", type: "Bayesian bluffer", state: "Under observation", diversity: "0.91×" },
-    { id: "UID 07", type: "Ambush predator", state: "Commitment received", diversity: "0.84×" },
-    { id: "UID 12", type: "Objective rusher", state: "Transition verified", diversity: "0.96×" },
-    { id: "UID 16", type: "Counter-intel scout", state: "Partial state", diversity: "0.88×" }
-  ], []);
-  const cells = useMemo(() => Array.from({ length: 240 }, (_, i) => {
-    const x = i % 20, y = Math.floor(i / 20);
-    const hidden = ((x * 7 + y * 11) % 13) < 5;
-    const agent = [[3,2],[8,7],[13,4],[17,9],[5,9],[15,2]][(x * 3 + y * 5) % 6];
-    const isAgent = (x === agent[0] && y === agent[1]);
-    const objective = (x === 10 && y === 5) || (x === 15 && y === 8) || (x === 4 && y === 4);
-    return { hidden, isAgent, objective, verified: x === 10 && y === 5 };
-  }), []);
+  const agents = useMemo(() => Array.from({ length: 20 }, (_, i) => ({
+    id: `UID ${String(i + 1).padStart(2, "0")}`,
+    type: archetypes[(i * 3 + Math.floor(i / 4)) % archetypes.length],
+    diversity: (0.96 - ((i * 17) % 43) / 100).toFixed(2),
+    score: (0.72 - ((i * 13) % 34) / 100).toFixed(3),
+    status: ["Proof accepted", "Under observation", "Commitment received", "Behaviour sampled"][i % 4]
+  })), []);
+  const cells = useMemo(() => {
+    const occupied = new Map(agentPositions.map(([x, y], i) => [y * 20 + x, i]));
+    return Array.from({ length: 240 }, (_, i) => {
+      const x = i % 20, y = Math.floor(i / 20);
+      const hidden = ((x * 7 + y * 11 + x * y) % 17) < 7;
+      const objective = (x === 10 && y === 5) || (x === 15 && y === 8) || (x === 4 && y === 4);
+      const agentIndex = occupied.get(i);
+      const verified = x >= 8 && x <= 12 && y >= 3 && y <= 7;
+      return { hidden, objective, agentIndex, verified };
+    });
+  }, []);
   return (
     <div className="benchmark-panel">
       <div className="arena-wrap">
-        <div className="arena-meta"><span>Partial-observability field / 20 × 12</span><span>Observation radius R = 3</span></div>
+        <div className="arena-meta"><span>VERIFIER VIEW · 20 × 12</span><span>OBSERVATION RADIUS R = 3</span></div>
+        <div className="arena-description">Hatched cells are outside the selected agent&apos;s observation. The verifier can still evaluate the committed transition.</div>
         <div className="arena-grid" role="group" aria-label="Illustrative 20 by 12 adversarial benchmark field">
-          {cells.map((cell, i) => <button key={i} className={["arena-cell", cell.hidden ? "hidden" : "", cell.isAgent ? "agent" : "", cell.objective ? "objective" : "", cell.verified ? "verified" : ""].join(" ")} aria-label={`Coordinate ${i % 20}, ${Math.floor(i / 20)}`} onClick={() => setSelected(i % agents.length)} />)}
+          {cells.map((cell, i) => <button key={i} className={["arena-cell", cell.hidden ? "hidden" : "", cell.agentIndex !== undefined ? "agent" : "", cell.objective ? "objective" : "", cell.verified ? "verified" : "", cell.agentIndex === selected ? "selected-agent" : ""].join(" ")} aria-label={cell.agentIndex !== undefined ? `Select ${agents[cell.agentIndex].id}` : `Coordinate ${i % 20}, ${Math.floor(i / 20)}`} onClick={() => cell.agentIndex !== undefined && setSelected(cell.agentIndex)} />)}
         </div>
-        <div className="arena-caption"><span>Illustrative interaction model · seeded visual state</span><span>Click a field to inspect an identity</span></div>
+        <div className="arena-legend"><span><i className="legend-node orange" />Agent identity</span><span><i className="legend-node" />Objective</span><span><i className="legend-hatch" />Unobserved region</span><span><i className="legend-outline" />Verified region</span></div>
+        <div className="arena-caption"><span>Seeded browser demonstration</span><span>Not live subnet telemetry</span></div>
       </div>
       <aside className="arena-aside">
-        <div className="eyebrow">Adversarial benchmark / sample view</div>
-        <h3>{agents[selected].id}</h3>
-        <p>{agents[selected].type}. {agents[selected].state}.</p>
-        <div className="arena-stat"><span>Behavioural diversity</span><strong>{agents[selected].diversity}</strong></div>
-        <div className="arena-stat"><span>Proof status</span><strong>Sample receipt</strong></div>
-        <div className="arena-stat"><span>Verifier target</span><strong>&lt; 5ms</strong></div>
-        <div className="agent-picker">{agents.map((agent, i) => <button key={agent.id} className={selected === i ? "agent-tab active" : "agent-tab"} onClick={() => setSelected(i)}>{agent.id}<span>{agent.type}</span></button>)}</div>
-        <a className="arena-button" href="#architecture">Explore verification architecture <ArrowUpRight size={14} /></a>
+        <div className="arena-aside-head"><div className="eyebrow">20-agent roster / seeded</div><span className="demo-pill">DEMO DATA</span></div>
+        <div className="selected-agent-card"><span className="selected-agent-label">{agents[selected].id} · SELECTED IDENTITY</span><h3>{agents[selected].type}</h3><p>{agents[selected].status}</p><div className="selected-agent-stats"><div><span>Behaviour signal</span><strong>{agents[selected].diversity}×</strong></div><div><span>Sample score</span><strong>{agents[selected].score}</strong></div></div></div>
+        <div className="roster-heading"><span>SEEDED PARTICIPANTS</span><span>20 IDENTITIES</span></div>
+        <div className="agent-roster">{agents.map((agent, i) => <button key={agent.id} className={selected === i ? "agent-row active" : "agent-row"} onClick={() => setSelected(i)}><span className="agent-row-index">{String(i + 1).padStart(2, "0")}</span><span className="agent-row-copy"><strong>{agent.type}</strong><small>{agent.id}</small></span><span className="agent-row-score">{agent.score}</span></button>)}</div>
+        <div className="arena-footnote"><strong>Benchmark parameters</strong><span>5 archetypes · 20 hosted identities</span><span>Partial observability · scripted Sybil pair</span><span>Verifier target: sub-5ms (design target)</span></div>
       </aside>
     </div>
   );
@@ -110,10 +134,10 @@ function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
-          <div className="footer-brand"><Brand inverse /><p>Independent evidence for autonomous execution. Without exposing what should remain private.</p><span className="footer-status"><i /> Building the verification layer</span></div>
-          <div className="footer-column"><h4>Explore</h4><div className="footer-links"><a href="#approach">The problem</a><a href="#architecture">How Feint works</a><a href="#benchmark">Benchmark</a><a href="#use-cases">Use cases</a></div></div>
-          <div className="footer-column"><h4>Technology</h4><div className="footer-links"><a href="https://bittensor.com/" target="_blank" rel="noreferrer">Bittensor <ArrowUpRight size={11} /></a><a href="https://noir-lang.org/" target="_blank" rel="noreferrer">Noir <ArrowUpRight size={11} /></a><a href="https://zkproof.org/" target="_blank" rel="noreferrer">ZKProof <ArrowUpRight size={11} /></a><a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer">Rust <ArrowUpRight size={11} /></a></div></div>
-          <div className="footer-column"><h4>Follow the ecosystem</h4><div className="footer-links"><a href="https://x.com/opentensor" target="_blank" rel="noreferrer">Bittensor on X <ArrowUpRight size={11} /></a><a href="https://x.com/NoirLang" target="_blank" rel="noreferrer">Noir on X <ArrowUpRight size={11} /></a><a href="https://x.com/zkproof" target="_blank" rel="noreferrer">ZKProof on X <ArrowUpRight size={11} /></a><a href="https://github.com/De-real-iManuel" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={11} /></a><a href="mailto:hello@usefeint.com">Contact Feint <ArrowUpRight size={11} /></a></div></div>
+          <div className="footer-brand"><Brand inverse /><p>Cryptographic verification and adversarial integrity for autonomous systems. Evidence without unnecessary exposure.</p><span className="footer-status"><i /> Building the verification layer</span></div>
+          <div className="footer-column"><h4>Explore</h4><div className="footer-links"><a href="#approach">Why Feint</a><a href="#architecture">Verification flow</a><a href="#benchmark">Adversarial benchmark</a><a href="#stack">Technology layers</a></div></div>
+          <div className="footer-column"><h4>Technology</h4><div className="footer-links"><a href="https://bittensor.com/" target="_blank" rel="noreferrer">Bittensor <ArrowUpRight size={11} /></a><a href="https://noir-lang.org/" target="_blank" rel="noreferrer">Noir <ArrowUpRight size={11} /></a><a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer">Rust <ArrowUpRight size={11} /></a><a href="https://zkverify.io/" target="_blank" rel="noreferrer">zkVerify <ArrowUpRight size={11} /></a></div></div>
+          <div className="footer-column"><h4>Connect</h4><div className="footer-links"><a href="https://x.com/opentensor" target="_blank" rel="noreferrer">Bittensor on X <ArrowUpRight size={11} /></a><a href="https://x.com/NoirLang" target="_blank" rel="noreferrer">Noir on X <ArrowUpRight size={11} /></a><a href="https://x.com/zkverify" target="_blank" rel="noreferrer">zkVerify on X <ArrowUpRight size={11} /></a><a href="https://github.com/De-real-iManuel" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={11} /></a><a href="mailto:hello@usefeint.com">Contact Feint <ArrowUpRight size={11} /></a></div></div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Feint. Built for verifiable autonomy.</span><span>Privacy-preserving by design / Open to builders</span></div>
       </div>
@@ -128,43 +152,49 @@ export default function FeintExperience() {
       <main>
         <section className="container hero">
           <div className="hero-copy">
-            <div className="eyebrow">The verification layer for autonomous systems</div>
-            <h1>Autonomy needs <em>evidence.</em></h1>
-            <p className="hero-lead">Autonomous agents can act, transact and coordinate. Feint makes their execution independently verifiable — without exposing the models, strategies or private state behind it.</p>
-            <div className="hero-actions"><a className="button-primary" href="#approach">Discover the Feint approach <ArrowUpRight size={15} /></a><a className="button-secondary" href="#architecture">See how verification works <ArrowDownRight size={15} /></a></div>
-            <div className="hero-footnote"><span>Zero-knowledge proofs</span><span>Adversarial integrity</span><span>Private execution</span></div>
+            <div className="eyebrow">A Bittensor subnet for cryptographic agent verification</div>
+            <h1>Autonomous execution. <em>Verifiable by design.</em></h1>
+            <p className="hero-lead">Feint is building the verification and adversarial integrity layer for autonomous agents. It binds execution to cryptographic commitments, proves policy constraints without exposing private inputs, and evaluates whether decentralised participants behave like genuinely independent actors.</p>
+            <div className="hero-actions"><a className="button-primary" href="#architecture">Understand the architecture <ArrowUpRight size={15} /></a><a className="button-secondary" href="#benchmark">Explore the benchmark <ArrowDownRight size={15} /></a></div>
+            <div className="hero-footnote"><span>Noir proof circuits</span><span>Poseidon commitments</span><span>Rust verification</span></div>
+            <div className="hero-proofline"><span className="proofline-mark" /> <span>PRIVATE EXECUTION</span><i /> <span>PUBLIC EVIDENCE</span><i /> <span>INDEPENDENT CHECKS</span></div>
           </div>
-          <div className="hero-visual" aria-label="Three-dimensional visualization of autonomous identities connected by verifiable execution paths">
-            <div className="scene-label top">01 / Autonomous execution field</div>
-            <div className="scene-label bottom">Private states / public proofs<br />Feint verification layer</div>
+          <div className="hero-visual" aria-label="Three-dimensional visualisation of a committed execution state, verification paths and autonomous identities">
+            <div className="scene-label top">01 / EXECUTION → PROOF → VERIFICATION</div>
+            <div className="scene-label bottom">Private witness / public commitment<br />Feint verification layer</div>
             <i className="scene-crosshair one" /><i className="scene-crosshair two" />
             <HeroScene />
-            <div className="scene-legend"><span><i className="legend-node orange" />Adversarial event</span><span><i className="legend-node" />Independent identity</span><span><i className="legend-line" />Execution relation</span></div>
+            <div className="scene-legend"><span><i className="legend-node orange" />Proof event</span><span><i className="legend-node" />Agent identity</span><span><i className="legend-line" />Commitment link</span></div>
           </div>
         </section>
         <Marquee />
         <section className="container problem-section" id="approach">
-          <div className="problem-title"><div className="eyebrow">The trust gap</div><h2>Autonomous action is easy. <em>Proving it was correct is not.</em></h2></div>
-          <div className="problem-copy"><p>As agents gain the ability to move value, execute instructions and coordinate with other systems, trust cannot depend on a promise or a black-box score. The systems around them need evidence they can verify independently.</p>
+          <div className="problem-title"><div className="eyebrow">The trust gap</div><h2>Agents are gaining authority. <em>Evidence has to catch up.</em></h2></div>
+          <div className="problem-copy"><p>Autonomous systems increasingly operate across tools, services, wallets and other agents. The moment an agent can take consequential action, a new question appears: how can another system check that the action was valid without simply trusting the agent, its operator or a private log?</p><p>Feint is designed around that gap. It connects the execution claim to a cryptographic commitment, makes the relevant constraints provable, and introduces adversarial evaluation so network-level trust is not reduced to a count of registered identities.</p>
             <div className="problem-list">{problemRows.map(([number, title, description]) => <div className="problem-row" key={number}><span className="number">{number}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div>
           </div>
         </section>
         <section className="protocol-section" id="architecture">
           <div className="container protocol-grid">
-            <div className="protocol-intro"><div className="eyebrow">The Feint approach</div><h2>Keep the private parts private. Make the outcome provable.</h2><p>Feint connects private execution to public evidence. Constraints are expressed as circuits, state changes are committed cryptographically, and verification can happen independently of the system that performed the action.</p></div>
-            <div><div className="protocol-flow">{steps.map(([number, title, description], index) => <div className="flow-step" key={number}><span className="flow-index">{number}</span><div><h3>{title}</h3><p>{description}</p></div>{index === 3 ? <ShieldCheck size={19} /> : <ArrowRight size={17} />}</div>)}</div><div className="protocol-note"><span>Private witness / public commitment</span><span>Proof → verification → receipt</span></div></div>
+            <div className="protocol-intro"><div className="eyebrow">The Feint verification flow</div><h2>Prove what matters. Keep the witness private.</h2><p>Feint separates the system that performs an action from the system that verifies its claim. A cryptographic commitment binds the relevant state; a zero-knowledge proof demonstrates that encoded constraints hold; an independent verifier checks the evidence. The network can then use those results as inputs to its integrity and incentive mechanisms.</p><div className="protocol-callout"><span>THE DESIGN PRINCIPLE</span><strong>Do not ask the verifier to trust the agent. Give it something to verify.</strong></div></div>
+            <div><div className="protocol-flow">{steps.map(([number, title, description], index) => <div className="flow-step" key={number}><span className="flow-index">{number}</span><div><h3>{title}</h3><p>{description}</p></div>{index === 3 ? <ShieldCheck size={19} /> : <ArrowRight size={17} />}</div>)}</div><div className="protocol-note"><span>PRIVATE WITNESS / PUBLIC COMMITMENT</span><span>PROOF → VERIFICATION → NETWORK SIGNAL</span></div></div>
           </div>
         </section>
+        <ArchitectureLayers />
         <section className="container benchmark-section" id="benchmark">
-          <div className="benchmark-head"><div><div className="eyebrow">A proving ground, not the product</div><h2 className="section-heading">Test the trust layer <em>under pressure.</em></h2></div><p>The adversarial benchmark explores how independent identities behave under partial observability — and how a verifier can reason about their execution. This is an illustrative interface, not live subnet telemetry.</p></div>
+          <div className="benchmark-head"><div><div className="eyebrow">Adversarial benchmark / seeded demonstration</div><h2 className="section-heading">A proving ground for <em>independent behaviour.</em></h2></div><p>The benchmark models a 20 × 12 partially observable arena with 20 hosted identities, five competing archetypes, an observation radius of three and a scripted Sybil pair. It gives the verifier a controlled environment to evaluate committed transitions and behavioural signals. The values below are seeded demonstration data, not live subnet telemetry.</p></div>
           <Arena />
+          <div className="benchmark-disclaimer"><span>01 / THE ARENA IS A TEST ENVIRONMENT, NOT THE PRODUCT.</span><span>02 / SUB-5MS IS A VERIFIER DESIGN TARGET, NOT A LIVE PERFORMANCE CLAIM.</span></div>
         </section>
         <section className="usecases-section" id="use-cases">
-          <div className="container"><div className="usecases-header"><div><div className="eyebrow">Where verification matters</div><h2 className="section-heading">Trust infrastructure for <em>autonomous economies.</em></h2></div><p>From agent governance to decentralized networks and private financial execution.</p></div>
+          <div className="container"><div className="usecases-header"><div><div className="eyebrow">Where verification matters</div><h2 className="section-heading">Infrastructure for <em>systems that act.</em></h2></div><p>Feint is designed to make independent verification useful across agent runtimes, decentralised networks and privacy-sensitive execution.</p></div>
             <div className="usecase-grid">{useCases.map(([number, title, description], i) => <article className="usecase" key={number}><span className="usecase-no">{number} / 0{i + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
           </div>
         </section>
-        <section className="container closing"><div><div className="eyebrow">Build with verifiable autonomy</div><h2>Don't just trust what an agent says it did.</h2></div><a className="button-primary" href="mailto:hello@usefeint.com">Start a conversation <ArrowUpRight size={15} /></a></section>
+        <section className="developer-section" id="developers">
+          <div className="container developer-grid"><div><div className="eyebrow">For builders</div><h2>Verification should fit into the <em>systems you already run.</em></h2></div><div className="developer-copy"><p>Feint is being shaped with developer integration in mind. The intended integration surface is straightforward: define the policy or invariant, bind the execution context, generate evidence, and submit a proof for independent verification.</p><div className="developer-flow"><span>AGENT / APPLICATION</span><ArrowRight size={15} /><span>COMMIT + PROVE</span><ArrowRight size={15} /><span>VERIFY + RECEIPT</span></div><p className="developer-note">SDKs, verifier interfaces and integration documentation are part of the developer-facing direction. Availability and supported interfaces will be published as they are implemented.</p><a className="button-secondary" href="mailto:hello@usefeint.com?subject=Feint%20developer%20integration">Discuss an integration <ArrowUpRight size={14} /></a></div></div>
+        </section>
+        <section className="container closing"><div><div className="eyebrow">Build with verifiable autonomy</div><h2>Don't just trust what an agent says it did.</h2><p>Build systems that can show their work — without showing everything behind it.</p></div><a className="button-primary" href="mailto:hello@usefeint.com">Start a conversation <ArrowUpRight size={15} /></a></section>
       </main>
       <Footer />
     </div>
