@@ -96,6 +96,11 @@ function ArchitectureLayers() {
 
 function Arena() {
   const [selected, setSelected] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1800);
+    return () => window.clearInterval(timer);
+  }, []);
   const agents = useMemo(() => Array.from({ length: 20 }, (_, i) => ({
     id: `UID ${String(i + 1).padStart(2, "0")}`,
     type: archetypes[(i * 3 + Math.floor(i / 4)) % archetypes.length],
@@ -104,7 +109,11 @@ function Arena() {
     status: ["Proof accepted", "Under observation", "Commitment received", "Behaviour sampled"][i % 4]
   })), []);
   const cells = useMemo(() => {
-    const occupied = new Map(agentPositions.map(([x, y], i) => [y * 20 + x, i]));
+    const occupied = new Map(agentPositions.map(([baseX, baseY], i) => {
+      const x = (baseX + (tick * (i % 2 === 0 ? 1 : 2))) % 20;
+      const y = (baseY + (tick % 3 === 0 ? (i % 2) : 0)) % 12;
+      return [y * 20 + x, i] as [number, number];
+    }));
     return Array.from({ length: 240 }, (_, i) => {
       const x = i % 20, y = Math.floor(i / 20);
       const hidden = ((x * 7 + y * 11 + x * y) % 17) < 7;
@@ -113,21 +122,21 @@ function Arena() {
       const verified = x >= 8 && x <= 12 && y >= 3 && y <= 7;
       return { hidden, objective, agentIndex, verified };
     });
-  }, []);
+  }, [tick]);
   return (
     <div className="benchmark-panel">
       <div className="arena-wrap">
-        <div className="arena-meta"><span>VERIFIER VIEW · 20 × 12</span><span>OBSERVATION RADIUS R = 3</span></div>
+        <div className="arena-meta"><span>VERIFIER VIEW · 20 × 12</span><span>DEMO FRAME {String(tick + 1).padStart(3, "0")} · SEEDED MOTION</span></div>
         <div className="arena-description">Hatched cells are outside the selected agent&apos;s observation. The verifier can still evaluate the committed transition.</div>
         <div className="arena-grid" role="group" aria-label="Illustrative 20 by 12 adversarial benchmark field">
           {cells.map((cell, i) => <button key={i} className={["arena-cell", cell.hidden ? "hidden" : "", cell.agentIndex !== undefined ? "agent" : "", cell.objective ? "objective" : "", cell.verified ? "verified" : "", cell.agentIndex === selected ? "selected-agent" : ""].join(" ")} aria-label={cell.agentIndex !== undefined ? `Select ${agents[cell.agentIndex].id}` : `Coordinate ${i % 20}, ${Math.floor(i / 20)}`} onClick={() => cell.agentIndex !== undefined && setSelected(cell.agentIndex)} />)}
         </div>
         <div className="arena-legend"><span><i className="legend-node orange" />Agent identity</span><span><i className="legend-node" />Objective</span><span><i className="legend-hatch" />Unobserved region</span><span><i className="legend-outline" />Verified region</span></div>
-        <div className="arena-caption"><span>Seeded browser demonstration</span><span>Not live subnet telemetry</span></div>
+        <div className="arena-caption"><span>Seeded browser demonstration · positions update locally</span><span>Not live subnet telemetry</span></div>
       </div>
       <aside className="arena-aside">
         <div className="arena-aside-head"><div className="eyebrow">20-agent roster / seeded</div><span className="demo-pill">DEMO DATA</span></div>
-        <div className="selected-agent-card"><span className="selected-agent-label">{agents[selected].id} · SELECTED IDENTITY</span><h3>{agents[selected].type}</h3><p>{agents[selected].status}</p><div className="selected-agent-stats"><div><span>Behaviour signal</span><strong>{agents[selected].diversity}×</strong></div><div><span>Sample score</span><strong>{agents[selected].score}</strong></div></div></div>
+        <div className="selected-agent-card"><span className="selected-agent-label">{agents[selected].id} · SELECTED IDENTITY</span><h3>{agents[selected].type}</h3><p>{agents[selected].status}</p><div className="selected-agent-stats"><div><span>Behaviour signal</span><strong>{agents[selected].diversity}×</strong></div><div><span>Sample score</span><strong>{(Number(agents[selected].score) + (tick % 5) * 0.003).toFixed(3)}</strong></div></div></div>
         <div className="roster-heading"><span>SEEDED PARTICIPANTS</span><span>20 IDENTITIES</span></div>
         <div className="agent-roster">{agents.map((agent, i) => <button key={agent.id} className={selected === i ? "agent-row active" : "agent-row"} onClick={() => setSelected(i)}><span className="agent-row-index">{String(i + 1).padStart(2, "0")}</span><span className="agent-row-copy"><strong>{agent.type}</strong><small>{agent.id}</small></span><span className="agent-row-score">{agent.score}</span></button>)}</div>
         <div className="arena-footnote"><strong>Benchmark parameters</strong><span>5 behaviour classes · 20 seeded identities</span><span>Partial observability · scripted Sybil pair</span><span>Verifier target: sub-5ms (design target only)</span></div>
@@ -141,8 +150,15 @@ function NetworkStatusStrip() {
   return <section className="network-strip" aria-label="Network deployment status"><div className="container network-strip-inner"><div className="network-strip-title"><span className="eyebrow">Network status</span><strong>Transparent by default.</strong></div><div className="network-state"><span>Network deployment</span><b className="state-neutral">Not published</b></div><div className="network-state"><span>Epoch / metagraph</span><b className="state-neutral">Not published</b></div><div className="network-state"><span>Verifier release</span><b className="state-progress">In development</b></div><a href="/status">View status <ArrowUpRight size={13}/></a></div></section>;
 }
 
-function ProofPanel() {
-  return <section className="proof-demo-section"><div className="container proof-demo-grid"><div><div className="eyebrow">A verifiable claim</div><h2 className="section-heading">From private witness <em>to checkable evidence.</em></h2><p>A proof is useful when another party can verify the claim without receiving the private data used to construct it. This illustrative panel shows the shape of that exchange; it is not connected to a live prover or verifier.</p></div><div className="proof-card"><div className="proof-card-head"><span>TRANSITION RECEIPT</span><b>DEMO · PLACEHOLDER</b></div><div className="proof-stage"><span>01 / COMMITMENT</span><code>0x7a91…d42c</code><small>State + action binding · placeholder hash</small></div><div className="proof-connector"></div><div className="proof-stage"><span>02 / ZERO-KNOWLEDGE PROOF</span><code>proof_demo_…8f21</code><small>Constraint witness remains private</small></div><div className="proof-connector"></div><div className="proof-stage proof-result"><span>03 / VERIFICATION RESULT</span><strong>NOT EXECUTED</strong><small>Local demo illustration · no live verification</small></div><div className="proof-card-foot"><span>PRIVATE WITNESS HIDDEN</span><span>PUBLIC CLAIM CHECKABLE</span></div></div></div></section>;
+function ProofPanel({ activeStep, onStepChange }: { activeStep: number; onStepChange: (step: number) => void }) {
+  const stages = [
+    { label: "01 / STATE COMMITMENT", value: "0x7a91…d42c", note: "State + action binding · placeholder hash", state: "BOUND · DEMO" },
+    { label: "02 / ZERO-KNOWLEDGE PROOF", value: "proof_demo_…8f21", note: "Witness remains private · illustrative payload", state: "PROOF SHAPED · DEMO" },
+    { label: "03 / INDEPENDENT VERIFICATION", value: "NOT EXECUTED", note: "No local or hosted verifier is connected", state: "NOT EXECUTED" },
+    { label: "04 / BEHAVIOURAL EVALUATION", value: "NOT SCORED", note: "No score is calculated by this browser demonstration", state: "NOT SCORED" }
+  ];
+  const stage = stages[activeStep];
+  return <section className="proof-demo-section" id="proof-receipt"><div className="container proof-demo-grid"><div><div className="eyebrow">A verifiable claim / interactive walkthrough</div><h2 className="section-heading">From private witness <em>to checkable evidence.</em></h2><p>A proof is useful when another party can verify the claim without receiving the private data used to construct it. Step through the receipt to see what each stage contributes. This is a local product walkthrough, not a live prover or verifier.</p><div className="proof-controls"><button type="button" className="proof-next" onClick={() => onStepChange((activeStep + 1) % stages.length)}>{activeStep === stages.length - 1 ? "Restart walkthrough" : "Advance walkthrough"} <ArrowRight size={14}/></button><span>STEP {String(activeStep + 1).padStart(2, "0")} / 04</span></div></div><div className="proof-card"><div className="proof-card-head"><span>TRANSITION RECEIPT</span><b>LOCAL DEMO · NOT A LIVE PROOF</b></div><div className="proof-stage proof-stage-active" aria-live="polite"><span>{stage.label}</span><code>{stage.value}</code><small>{stage.note}</small><strong className="proof-state">{stage.state}</strong></div><div className="proof-timeline" role="group" aria-label="Proof walkthrough steps">{stages.map((item,index)=><button type="button" key={item.label} className={index===activeStep?"proof-timeline-step active":index<activeStep?"proof-timeline-step complete":"proof-timeline-step"} onClick={()=>onStepChange(index)} aria-current={index===activeStep?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span><i /></button>)}</div><div className="proof-card-foot"><span>PRIVATE WITNESS HIDDEN</span><span>PUBLIC CLAIM CHECKABLE</span></div></div></div></section>;
 }
 
 function Footer() {
@@ -162,6 +178,7 @@ function Footer() {
 }
 
 export default function FeintExperience() {
+  const [proofStep, setProofStep] = useState(0);
   return (
     <div className="site-shell">
       <Navigation />
@@ -176,7 +193,7 @@ export default function FeintExperience() {
             <div className="hero-proofline"><span className="proofline-mark" /> <span>PRIVATE EXECUTION</span><i /> <span>PUBLIC EVIDENCE</span><i /> <span>INDEPENDENT CHECKS</span></div>
           </div>
           <div className="hero-visual" aria-label="Three-dimensional visualisation of a committed execution state, verification paths and autonomous identities">
-            <div className="scene-label top">01 / EXECUTION → PROOF → VERIFICATION</div>
+            <div className="scene-label top">DRAG TO INSPECT · EXECUTION → PROOF → VERIFICATION</div>
             <div className="scene-label bottom">Private witness / public commitment<br />Feint verification layer</div>
             <i className="scene-crosshair one" /><i className="scene-crosshair two" />
             <HeroScene />
@@ -194,11 +211,11 @@ export default function FeintExperience() {
         <section className="protocol-section" id="architecture">
           <div className="container protocol-grid">
             <div className="protocol-intro"><div className="eyebrow">The Feint verification flow</div><h2>Prove what matters. Keep the witness private.</h2><p>Feint separates the system that performs an action from the system that verifies its claim. A cryptographic commitment binds the relevant state; a zero-knowledge proof demonstrates that encoded constraints hold; an independent verifier checks the evidence. The network can then use those results as inputs to its integrity and incentive mechanisms.</p><div className="protocol-callout"><span>THE DESIGN PRINCIPLE</span><strong>Do not ask the verifier to trust the agent. Give it something to verify.</strong></div></div>
-            <div><div className="protocol-flow">{steps.map(([number, title, description], index) => <div className="flow-step" key={number}><span className="flow-index">{number}</span><div><h3>{title}</h3><p>{description}</p></div>{index === 3 ? <ShieldCheck size={19} /> : <ArrowRight size={17} />}</div>)}</div><div className="protocol-note"><span>PRIVATE WITNESS / PUBLIC COMMITMENT</span><span>PROOF → VERIFICATION → NETWORK SIGNAL</span></div></div>
+            <div><div className="protocol-flow">{steps.map(([number, title, description], index) => <button type="button" className={proofStep === index ? "flow-step active" : "flow-step"} key={number} onClick={() => { setProofStep(index); document.getElementById("proof-receipt")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}><span className="flow-index">{number}</span><div><h3>{title}</h3><p>{description}</p></div>{index === 3 ? <ShieldCheck size={19} /> : <ArrowRight size={17} />}</button>)}</div><div className="protocol-note"><span>PRIVATE WITNESS / PUBLIC COMMITMENT</span><span>PROOF → VERIFICATION → NETWORK SIGNAL</span></div></div>
           </div>
         </section>
         <ArchitectureLayers />
-        <ProofPanel />
+        <ProofPanel activeStep={proofStep} onStepChange={setProofStep} />
         <section className="container benchmark-section" id="benchmark">
           <div className="benchmark-head"><div><div className="eyebrow">Adversarial benchmark / seeded demonstration</div><h2 className="section-heading">A proving ground for <em>independent behaviour.</em></h2></div><p>The benchmark models a 20 × 12 partially observable environment with 20 seeded identities, five neutral behaviour classes, an observation radius of three and a scripted coordinated pair. It provides a controlled substrate for inspecting committed transitions and behavioural signals. The values below are seeded demonstration data, not live subnet telemetry.</p></div>
           <Arena />
