@@ -1086,3 +1086,10 @@ button { min-height:44px; min-width:44px; }
  .revenue-architecture-grid article:last-child { border-bottom:0; }
  .revenue-architecture-grid h3 { margin-top:24px; }
 }
+
+.usecases-section .usecases-header .eyebrow,
+.usecases-section .usecases-header p,
+.usecases-section .usecase p,
+.audience-section .audience-card p,
+.audience-section .audience-success,
+.layer-tab svg { color:var(--muted); }
