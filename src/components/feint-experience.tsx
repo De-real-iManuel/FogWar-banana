@@ -150,7 +150,7 @@ function Arena() {
         if (!active) return;
         try {
           const payload = JSON.parse(event.data) as { agents?: ValidatorAgent[]; frame?: number; timestamp?: string };
-          if (Array.isArray(payload.agents)) {
+          if (Array.isArray(payload.agents) && payload.agents.length > 0) {
             const parsed = localAgents.map((base, index) => {
               const agent: ValidatorAgent = payload.agents?.find((item) => Number(item.uid ?? item.id ?? 0) === base.uid) ?? payload.agents?.[index] ?? {};
               return {
