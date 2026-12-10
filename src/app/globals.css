@@ -597,3 +597,67 @@ body { font-family: var(--font-sans), sans-serif; font-size: 14px; line-height: 
  .marquee-group { justify-content:flex-start; gap:18px 24px; }
  .marquee-item { font-size:12px; }
 }
+
+
+/* Interaction pass: meaningful states, readable supporting copy, explicit controls */
+.hero-visual { cursor: grab; }
+.hero-visual:active { cursor: grabbing; }
+.scene-label { font-size: 10px; color: #555A50; }
+.nav-links { font-size: 13px; gap: 32px; }
+.nav-cta { font-size: 12px; }
+.footer-links { gap: 16px; font-size: 13px; }
+.footer-column h4 { font-size: 11px; margin-bottom: 25px; }
+.footer-brand p { color: #C0C3B9; font-size: 13px; }
+.footer-bottom { color: #B5B8AE; font-size: 10px; }
+.protocol-intro p, .developer-copy > p { color: #C2C5BB; }
+.flow-step {
+  width: 100%; padding: 18px 8px 18px 0; text-align: left; color: var(--bone);
+  background: transparent; cursor: pointer; transition: background 180ms ease, padding 180ms ease, border-color 180ms ease;
+}
+.flow-step:hover, .flow-step.active { background: rgba(241,239,231,.055); padding-left: 12px; }
+.flow-step.active { border-bottom-color: var(--signal); }
+.flow-step.active .flow-index { color: var(--signal); }
+.flow-step:focus-visible, .proof-next:focus-visible, .proof-timeline-step:focus-visible, .arena-cell:focus-visible, .agent-row:focus-visible, .nav-links a:focus-visible, .nav-cta:focus-visible, .footer-links a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 4px;
+}
+.proof-stage-active { min-height: 190px; border-color: rgba(231,101,67,.65); box-shadow: inset 3px 0 0 var(--accent); }
+.proof-stage-active > span { color: #D6D8CF; font-size: 11px; }
+.proof-stage-active small { color: #C3C7BC; font-size: 12px; line-height: 1.55; }
+.proof-state { align-self: flex-start; margin-top: 8px; padding: 6px 9px; border: 1px solid rgba(231,101,67,.65); color: #FFAD91; font: 600 10px var(--font-mono),monospace; letter-spacing: .08em; }
+.proof-controls { display:flex; align-items:center; gap:18px; margin-top:28px; }
+.proof-controls > span { color:#555A50; font:10px var(--font-mono),monospace; letter-spacing:.08em; }
+.proof-next { display:inline-flex; align-items:center; gap:10px; padding:12px 15px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; font:600 11px var(--font-sans),sans-serif; transition:background 180ms ease,color 180ms ease,border-color 180ms ease; }
+.proof-next:hover { background:var(--accent); border-color:var(--accent); color:var(--ink); }
+.proof-timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:18px 0 20px; }
+.proof-timeline-step { display:flex; flex-direction:column; gap:9px; padding:0; border:0; background:transparent; color:#B8BDB1; text-align:left; cursor:pointer; }
+.proof-timeline-step span { font:11px var(--font-mono),monospace; }
+.proof-timeline-step i { display:block; height:3px; background:rgba(241,239,231,.2); transition:background 180ms ease; }
+.proof-timeline-step.active i, .proof-timeline-step.complete i { background:var(--accent); }
+.proof-timeline-step.active span { color:#FFAD91; }
+.proof-card-head { font-size:10px; }
+.proof-card-foot { font-size:10px; color:#C2C5BB; }
+.arena-meta, .arena-description, .arena-legend, .arena-caption, .arena-footnote, .roster-heading, .selected-agent-label, .selected-agent-stats span, .agent-row-copy small, .benchmark-disclaimer { font-size:10px; }
+.arena-description, .arena-caption, .arena-legend, .arena-footnote { color:#C0C4B9; }
+.agent-row-index, .roster-heading, .selected-agent-label, .selected-agent-stats span { color:#C0C4B9; }
+.selected-agent-card > p { color:#D0D2CA; font-size:12px; }
+.agent-row-copy strong { font-size:12px; }
+.agent-row-score { font-size:10px; }
+.network-state span { color:#555A50; font-size:10px; }
+.audience-success { color:#555A50; font-size:12px; }
+.developer-steps span { color:#C2C5BB; font-size:12px; }
+.developer-copy .developer-note { color:#C2C5BB; font-size:12px; }
+.status-row p { color:#555A50; font-size:13px; }
+.status-page-footer { color:#555A50; font-size:10px; }
+@media (max-width:720px) {
+  .nav-links { font-size:14px; }
+  .footer-links { gap:15px; font-size:14px; }
+  .proof-card { padding:17px; }
+  .proof-card-head, .proof-card-foot { font-size:9px; letter-spacing:.06em; }
+  .proof-controls { flex-wrap:wrap; }
+  .arena-meta { font-size:9px; }
+  .arena-caption, .arena-legend { font-size:9px; }
+  .flow-step { padding-block:16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-step, .proof-next, .proof-timeline-step i, .arena-cell { transition:none !important; }
+}
