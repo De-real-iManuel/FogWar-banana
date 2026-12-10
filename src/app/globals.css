@@ -588,3 +588,12 @@ body { font-family: var(--font-sans), sans-serif; font-size: 14px; line-height: 
  }
  .marquee-track { animation:none !important; }
 }
+
+/* Static technology index: let the content, not an endless marquee, carry the signal. */
+.marquee-track { width:100%; animation:none !important; justify-content:space-between; }
+.marquee-group { width:100%; justify-content:space-between; flex-wrap:wrap; gap:24px 34px; padding-right:0; }
+.marquee-window { overflow:visible; mask-image:none; }
+@media(max-width:720px) {
+ .marquee-group { justify-content:flex-start; gap:18px 24px; }
+ .marquee-item { font-size:12px; }
+}
