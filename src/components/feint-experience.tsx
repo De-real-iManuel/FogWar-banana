@@ -61,14 +61,14 @@ function Navigation() {
 }
 
 function Marquee() {
-  const items = useMemo(() => [...ecosystem, ...ecosystem], []);
+  const items = useMemo(() => ecosystem, []);
   return (
     <section className="trust-strip" id="ecosystem">
       <div className="container">
         <div className="trust-top"><span>Cryptography × autonomous systems × decentralised coordination</span><span>Core technologies and research context</span></div>
         <div className="marquee-window" aria-label="Feint technology ecosystem">
           <div className="marquee-track" aria-hidden="true">
-            {[0, 1].map((group) => <div className="marquee-group" key={group}>{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : item === "Rust" ? <Image src="/brand/rust.svg" alt="" width={23} height={23} /> : item === "zkVerify" ? <Image src="/brand/zkverify.svg" alt="" width={24} height={24} /> : <i className="marquee-dot" />}{item}</div>)}</div>)}
+            <div className="marquee-group">{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : item === "Rust" ? <Image src="/brand/rust.svg" alt="" width={23} height={23} /> : item === "zkVerify" ? <Image src="/brand/zkverify.svg" alt="" width={24} height={24} /> : <i className="marquee-dot" />}{item}</div>)}</div>
           </div>
         </div>
       </div>
