@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, Menu, X, Fingerprint, LockKeyhole, ScanEye, Workflow } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FeintMark } from "./feint-mark";
 
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false, loading: () => <div className="scene-loading"><span>INITIALISING EXECUTION FIELD</span></div> });
@@ -35,9 +35,16 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function Navigation() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const update = () => setCompact(window.scrollY > 48);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const close = () => setOpen(false);
   return (
-    <header className="site-nav">
+    <header className={compact ? "site-nav is-compact" : "site-nav"}>
       <div className="container nav-inner">
         <Brand />
         <nav className={open ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
