@@ -316,7 +316,7 @@ export default function FeintExperience() {
         <ArchitectureLayers />
         <ProofPanel activeStep={proofStep} onStepChange={setProofStep} />
         <section className="container benchmark-section" id="benchmark">
-          <div className="benchmark-head"><div><div className="eyebrow">Live Adversarial Benchmark</div><h2 className="section-heading">Live Adversarial Benchmark <em>for independent behaviour.</em></h2></div><p>20 Hosted Miner Identities · Noir BN254 + Rust Verifier. The 20 × 12 field exposes public benchmark coordinates, an R=3 observation radius and policy-class telemetry. The stream indicator distinguishes validator events from deterministic local benchmark frames.</p></div>
+          <div className="benchmark-head"><div><div className="eyebrow">Live Adversarial Benchmark (20 Hosted Miner Identities · Noir BN254 + Rust Verifier)</div><h2 className="section-heading">Live Adversarial Benchmark <em>for independent behaviour.</em></h2></div><p>20 Hosted Miner Identities · Noir BN254 + Rust Verifier. The 20 × 12 field exposes public benchmark coordinates, an R=3 observation radius and policy-class telemetry. The stream indicator distinguishes validator events from deterministic local benchmark frames.</p></div>
           <Arena />
           <div className="benchmark-disclaimer"><span>01 / TWENTY IDENTITIES ACROSS FIVE POLICY CLASSES.</span><span>02 / VALIDATOR EVENTS ARE DISTINCT FROM LOCAL BENCHMARK FRAMES.</span></div>
         </section>
