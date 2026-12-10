@@ -149,26 +149,27 @@ function Arena() {
       source.onmessage = (event) => {
         if (!active) return;
         try {
-          const payload = JSON.parse(event.data) as { agents?: Array<Partial<ArenaAgent> & { id?: number; uid?: number }>; frame?: number; timestamp?: string };
+          const payload = JSON.parse(event.data) as { agents?: Array<Partial<ArenaAgent> & { id?: number; uid?: number; policy_class?: string; diversity_multiplier?: number; evaluation_score?: number; zk_proof_hash?: string }>; frame?: number; timestamp?: string };
           if (Array.isArray(payload.agents)) {
-            const parsed = payload.agents.slice(0, 20).map((agent, index) => ({
-              ...localAgents[index], ...agent,
-              uid: Number(agent.uid ?? agent.id ?? index + 1),
-              x: Number(agent.x ?? localAgents[index].x), y: Number(agent.y ?? localAgents[index].y),
-              policyClass: String(agent.policyClass ?? localAgents[index].policyClass),
-              diversity: Number(agent.diversity ?? localAgents[index].diversity),
-              score: Number(agent.score ?? localAgents[index].score),
-              zkProofHash: String(agent.zkProofHash ?? localAgents[index].zkProofHash)
-            })) as ArenaAgent[];
+            const parsed = localAgents.map((base, index) => {
+              const agent = payload.agents?.find((item) => Number(item.uid ?? item.id ?? 0) === base.uid) ?? payload.agents?.[index] ?? {};
+              return {
+                ...base, ...agent,
+                uid: base.uid,
+                x: Number(agent.x ?? base.x), y: Number(agent.y ?? base.y),
+                policyClass: String(agent.policyClass ?? agent.policy_class ?? base.policyClass),
+                diversity: Number(agent.diversity ?? agent.diversity_multiplier ?? base.diversity),
+                score: Number(agent.score ?? agent.evaluation_score ?? base.score),
+                zkProofHash: String(agent.zkProofHash ?? agent.zk_proof_hash ?? base.zkProofHash)
+              };
+            }) as ArenaAgent[];
             setStreamAgents(parsed);
           }
           setLastEvent(String(payload.timestamp ?? payload.frame ?? "VALIDATOR EVENT"));
           setStreamState("live");
         } catch { setLastEvent("UNRECOGNISED VALIDATOR EVENT"); }
       };
-      source.onerror = () => {
-        if (active && source?.readyState === EventSource.CLOSED) setStreamState("local");
-      };
+      source.onerror = () => { if (active) setStreamState("local"); };
     } catch { setStreamState("local"); }
     return () => { active = false; source?.close(); };
   }, []);
