@@ -110,6 +110,8 @@ function Arena() {
   const [selected, setSelected] = useState(0);
   const [tick, setTick] = useState(0);
   useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches) return;
     const timer = window.setInterval(() => setTick((value) => value + 1), 1800);
     return () => window.clearInterval(timer);
   }, []);
