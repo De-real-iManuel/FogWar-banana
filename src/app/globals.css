@@ -1066,3 +1066,23 @@ button { min-height:44px; min-width:44px; }
 .auth-panel footer a { color:var(--obsidian); }
 
 .site-footer .footer-links a:hover, .protocol-section .flow-step.active .flow-index { color:var(--paper); }
+
+
+.revenue-architecture-section { padding-block:110px; background:var(--paper); }
+.revenue-architecture-head { display:flex; justify-content:space-between; align-items:end; gap:40px; margin-bottom:42px; }
+.revenue-architecture-head p { max-width:360px; color:var(--muted); font-size:14px; line-height:1.8; }
+.revenue-architecture-grid { display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:28px; border:1px solid var(--rule); }
+.revenue-architecture-grid article { min-height:230px; padding:24px; border-right:1px solid var(--rule); }
+.revenue-architecture-grid article:last-child { border-right:0; }
+.revenue-architecture-grid span { color:var(--muted); font:600 10px var(--font-mono),monospace; letter-spacing:.09em; }
+.revenue-architecture-grid h3 { margin:42px 0 12px; font:500 22px var(--font-display),sans-serif; letter-spacing:-.03em; }
+.revenue-architecture-grid p { color:var(--muted); font-size:13px; line-height:1.75; }
+@media(max-width:720px) {
+ .revenue-architecture-section { padding-block:78px; }
+ .revenue-architecture-head { display:block; }
+ .revenue-architecture-head p { margin-top:20px; }
+ .revenue-architecture-grid { grid-template-columns:1fr; }
+ .revenue-architecture-grid article { min-height:0; border-right:0; border-bottom:1px solid var(--rule); }
+ .revenue-architecture-grid article:last-child { border-bottom:0; }
+ .revenue-architecture-grid h3 { margin-top:24px; }
+}
