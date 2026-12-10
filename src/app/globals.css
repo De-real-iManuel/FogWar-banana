@@ -1045,3 +1045,22 @@ button { min-height:44px; min-width:44px; }
 }
 
 @media(max-width:620px) { .wallet-link > div { flex-wrap:wrap; } .wallet-link > div input { flex:1 1 100%; } .wallet-link button { flex:1 1 120px; } }
+
+
+/* Dark-surface text contrast */
+.protocol-section p, .protocol-section h2, .protocol-section h3,
+.protocol-section span, .protocol-section .eyebrow,
+.protocol-section .flow-step p, .protocol-section .protocol-note { color:var(--paper); }
+.site-footer p, .site-footer h3, .site-footer span,
+.site-footer .footer-links a, .site-footer .footer-bottom { color:var(--paper); }
+.benchmark-panel p, .benchmark-panel h3, .benchmark-panel span,
+.benchmark-panel strong, .benchmark-panel code,
+.benchmark-panel .eyebrow { color:var(--paper); }
+.status-page h1, .status-page h2, .status-page p,
+.status-page span, .status-page b, .status-page a,
+.developers-page h1, .developers-page h2,
+.developers-page p, .developers-page span,
+.auth-art p, .auth-art span, .auth-art a { color:var(--paper); }
+.status-page h1 em, .developers-page h1 em, .auth-art h1 em { color:var(--accent); }
+.auth-panel, .auth-panel h2, .auth-panel label, .auth-panel p,
+.auth-panel footer a { color:var(--obsidian); }
