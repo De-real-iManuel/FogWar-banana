@@ -1098,3 +1098,21 @@ button { min-height:44px; min-width:44px; }
 .audience-section .usecases-header p { color:var(--muted); }
 
 .status-page-footer a { min-height:44px; display:inline-flex; align-items:center; }
+
+
+/* Canonical Feint palette tokens */
+:root {
+  --paper: #F1EFE7;
+  --surface: #E7E4DA;
+  --obsidian: #141413;
+  --muted: #474942;
+  --accent: #B83314;
+  --ink: var(--obsidian);
+  --bone: var(--paper);
+  --signal: var(--accent);
+  --copper: var(--muted);
+  --mineral: var(--muted);
+  --graphite: #2E2D2A;
+  --rule: #CFCBC0;
+  --line: var(--rule);
+}
