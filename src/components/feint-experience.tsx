@@ -26,7 +26,6 @@ const useCases = [
   ["02", "Subnet anti-Sybil integrity", "Make it harder for one operator to gain influence through coordinated identities by evaluating behaviour, not simply counting registrations."],
   ["03", "Private protocol execution", "Create independently checkable evidence for constrained execution while keeping proprietary strategies and sensitive inputs out of public view."]
 ];
-const archetypes = ["Independent policy", "Coordinated policy", "Exploratory policy", "Reactive policy", "Adaptive policy"];
 const agentPositions = [[2,1],[6,2],[11,1],[16,2],[4,4],[9,4],[14,4],[18,5],[1,7],[6,7],[11,7],[16,8],[3,10],[8,9],[13,10],[18,10],[5,5],[10,2],[15,6],[12,9]];
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
