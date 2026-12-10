@@ -112,6 +112,7 @@ type ArenaAgent = {
   uid: number; x: number; y: number; policyClass: string;
   diversity: number; score: number; zkProofHash: string;
 };
+type ValidatorAgent = Partial<ArenaAgent> & { id?: number; uid?: number; policy_class?: string; diversity_multiplier?: number; evaluation_score?: number; zk_proof_hash?: string };
 const objective = { x: 10, y: 5 };
 const policyClasses = ["Bayesian Bluffer", "Ambush Predator", "Objective Rusher", "Counter-Intel Scout", "Adaptive Meta-Learner"];
 const localAgents: ArenaAgent[] = Array.from({ length: 20 }, (_, index) => {
@@ -145,14 +146,14 @@ function Arena() {
     let active = true;
     try {
       source = new EventSource(streamUrl);
-      source.onopen = () => { if (active) setStreamState("live"); };
+      source.onopen = () => { if (active) setLastEvent("VALIDATOR STREAM CONNECTED"); };
       source.onmessage = (event) => {
         if (!active) return;
         try {
-          const payload = JSON.parse(event.data) as { agents?: Array<Partial<ArenaAgent> & { id?: number; uid?: number; policy_class?: string; diversity_multiplier?: number; evaluation_score?: number; zk_proof_hash?: string }>; frame?: number; timestamp?: string };
+          const payload = JSON.parse(event.data) as { agents?: ValidatorAgent[]; frame?: number; timestamp?: string };
           if (Array.isArray(payload.agents)) {
             const parsed = localAgents.map((base, index) => {
-              const agent = payload.agents?.find((item) => Number(item.uid ?? item.id ?? 0) === base.uid) ?? payload.agents?.[index] ?? {};
+              const agent: ValidatorAgent = payload.agents?.find((item) => Number(item.uid ?? item.id ?? 0) === base.uid) ?? payload.agents?.[index] ?? {};
               return {
                 ...base, ...agent,
                 uid: base.uid,
@@ -164,9 +165,9 @@ function Arena() {
               };
             }) as ArenaAgent[];
             setStreamAgents(parsed);
+            setStreamState("live");
           }
           setLastEvent(String(payload.timestamp ?? payload.frame ?? "VALIDATOR EVENT"));
-          setStreamState("live");
         } catch { setLastEvent("UNRECOGNISED VALIDATOR EVENT"); }
       };
       source.onerror = () => { if (active) setStreamState("local"); };
