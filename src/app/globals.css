@@ -1043,3 +1043,5 @@ button { min-height:44px; min-width:44px; }
  .nav-links a { min-height:44px; }
  .footer-links a { min-height:44px; }
 }
+
+@media(max-width:620px) { .wallet-link > div { flex-wrap:wrap; } .wallet-link > div input { flex:1 1 100%; } .wallet-link button { flex:1 1 120px; } }
