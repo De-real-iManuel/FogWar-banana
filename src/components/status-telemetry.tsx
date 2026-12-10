@@ -34,7 +34,7 @@ export default function StatusTelemetry() {
           setConnected(true);
         } catch { setUpdated("Received an event with an unsupported schema"); }
       };
-      source.onerror = () => { if (mounted && source?.readyState === EventSource.CLOSED) setConnected(false); };
+      source.onerror = () => { if (mounted) setConnected(false); };
     } catch { setConnected(false); }
     return () => { mounted = false; source?.close(); };
   }, []);
