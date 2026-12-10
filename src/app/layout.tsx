@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Zero-knowledge verification and adversarial execution infrastructure for autonomous systems.",
   metadataBase: new URL("https://usefeint.com"),
   openGraph: {
-    title: "Feint — Make autonomous execution verifiable",
+    title: "Feint | Make autonomous execution verifiable",
     description: "Independent evidence for autonomous execution without exposing private execution data.",
     url: "https://usefeint.com",
     siteName: "Feint",
