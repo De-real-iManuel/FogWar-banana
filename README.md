@@ -66,6 +66,17 @@ npm run build
 Obsidian / Bone / Signal / Oxidized Copper / Mineral / Graphite. Editorial typography, architectural rules, asymmetric layouts, restrained motion and reduced-motion-aware WebGL rendering.
 
 
+
+## Interactive product surfaces
+
+The landing page includes three explicitly local demonstration surfaces:
+
+- **Hero verification field:** drag to inspect the layered commitment and identity visualization.
+- **Proof walkthrough:** advance through state commitment, proof construction, verification and behavioural evaluation. Placeholder values are labelled; verification remains `NOT EXECUTED` and evaluation remains `NOT SCORED` because no live verifier is connected.
+- **Seeded benchmark:** the 20-agent field advances through deterministic browser-only frames. It is labelled as demo data and does not report live subnet telemetry.
+
+The architecture explorer is selectable by layer, and the four-step verification flow navigates to the matching proof walkthrough stage. All automatic movement respects `prefers-reduced-motion`.
+
 ## Design system
 
 The frontend follows a deliberately restrained editorial system rather than a generic SaaS template:
