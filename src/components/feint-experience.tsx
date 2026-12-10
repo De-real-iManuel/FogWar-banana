@@ -52,8 +52,10 @@ function Navigation() {
           <a href="#architecture" onClick={close}>Architecture</a>
           <a href="#benchmark" onClick={close}>Benchmark</a>
           <a href="#developers" onClick={close}>Developers</a>
+          <Link href="/pricing" onClick={close}>Pricing</Link>
+          <Link href="/status" onClick={close}>Status</Link>
         </nav>
-        <a className="nav-cta" href="mailto:hello@usefeint.com">Talk to the team <ArrowUpRight size={14} /></a>
+        <Link className="nav-cta" href="/signin">Developer console <ArrowUpRight size={14} /></Link>
         <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>
@@ -294,7 +296,7 @@ export default function FeintExperience() {
             <i className="scene-crosshair one" /><i className="scene-crosshair two" />
             <HeroScene />
             <div className="scene-legend"><span><i className="legend-node orange" />Proof event</span><span><i className="legend-node" />Agent identity</span><span><i className="legend-line" />Commitment link</span></div>
-          </div>
+          </section>
         </section>
         <Marquee />
         <NetworkStatusStrip />
