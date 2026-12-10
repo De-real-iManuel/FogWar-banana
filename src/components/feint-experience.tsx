@@ -77,17 +77,29 @@ function Marquee() {
 }
 
 function ArchitectureLayers() {
+  const [active, setActive] = useState(0);
   const layers = [
-    { icon: Fingerprint, tag: "01 / COMMITMENT", title: "Poseidon state binding", text: "Compact commitments bind the execution context so a proof is tied to the state transition it claims to validate." },
-    { icon: LockKeyhole, tag: "02 / PROOF", title: "Noir constraint circuits", text: "Application-specific rules are expressed as circuits. Sensitive witness values remain private while the proof exposes whether constraints hold." },
-    { icon: ScanEye, tag: "03 / VERIFICATION", title: "Rust verifier path", text: "A separate verification layer checks proof validity and commitment consistency instead of trusting the agent or its own reporting." },
-    { icon: Workflow, tag: "04 / COORDINATION", title: "Bittensor subnet incentives", text: "Adversarial evaluation and behavioural signals inform how independent participants are assessed within a decentralised network." }
+    { icon: Fingerprint, tag: "01 / COMMITMENT", title: "Poseidon state binding", text: "Compact commitments bind the execution context so a proof is tied to the state transition it claims to validate.", detail: "The commitment is the reference point for every later claim. It binds the relevant prior state, action and resulting state without publishing the private witness that produced them.", output: "PUBLIC COMMITMENT" },
+    { icon: LockKeyhole, tag: "02 / PROOF", title: "Noir constraint circuits", text: "Application-specific rules are expressed as circuits. Sensitive witness values remain private while the proof exposes whether constraints hold.", detail: "The prover evaluates the encoded constraints against private witness data. The proof communicates that the required relation holds without disclosing the values used to establish it.", output: "ZERO-KNOWLEDGE PROOF" },
+    { icon: ScanEye, tag: "03 / VERIFICATION", title: "Rust verifier path", text: "A separate verification layer checks proof validity and commitment consistency instead of trusting the agent or its own reporting.", detail: "Verification is a separate responsibility from execution. A receiving system can check the proof and its binding to the committed transition without asking the original agent to vouch for itself.", output: "VERIFICATION DECISION" },
+    { icon: Workflow, tag: "04 / COORDINATION", title: "Bittensor subnet incentives", text: "Adversarial evaluation and behavioural signals inform how independent participants are assessed within a decentralised network.", detail: "The subnet combines valid evidence with behavioural evaluation. The intended outcome is a signal that can inform participant ranking and incentives rather than a count of identities alone.", output: "NETWORK-LEVEL SIGNAL" }
   ];
+  const current = layers[active];
+  const ActiveIcon = current.icon;
   return (
     <section className="layers-section" id="stack">
       <div className="container">
-        <div className="layers-heading"><div><div className="eyebrow">Under the hood</div><h2 className="section-heading">Four layers. <em>One verifiable claim.</em></h2></div><p>Feint connects cryptographic evidence to adversarial evaluation. Each layer has a distinct responsibility; no single component is asked to be the source of truth for everything.</p></div>
-        <div className="layers-grid">{layers.map(({ icon: Icon, tag, title, text }) => <article className="layer-card" key={tag}><div className="layer-card-top"><span>{tag}</span><Icon size={19} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="layers-heading"><div><div className="eyebrow">Under the hood</div><h2 className="section-heading">Four layers. <em>One verifiable claim.</em></h2></div><p>Feint connects cryptographic evidence to adversarial evaluation. Explore each responsibility in sequence; no single component is asked to be the source of truth for everything.</p></div>
+        <div className="layers-explorer">
+          <div className="layer-selector" role="tablist" aria-label="Feint architecture layers">
+            {layers.map((layer,index) => <button type="button" role="tab" aria-selected={active===index} aria-controls="layer-detail" id={`layer-tab-${index}`} className={active===index?"layer-tab active":"layer-tab"} key={layer.tag} onClick={()=>setActive(index)}><span>{layer.tag}</span><strong>{layer.title}</strong><ArrowRight size={16}/></button>)}
+          </div>
+          <article className="layer-detail" id="layer-detail" role="tabpanel" aria-labelledby={`layer-tab-${active}`}>
+            <div className="layer-detail-top"><span>ARCHITECTURE / {String(active+1).padStart(2,"0")} OF 04</span><ActiveIcon size={24} strokeWidth={1.4}/></div>
+            <h3>{current.title}</h3><p>{current.detail}</p>
+            <div className="layer-output"><span>OUTPUT</span><strong>{current.output}</strong></div>
+          </article>
+        </div>
         <div className="layers-foot"><span>PRIVATE WITNESS</span><i /><span>PUBLIC COMMITMENT</span><i /><span>INDEPENDENT VERIFICATION</span><i /><span>NETWORK-LEVEL EVIDENCE</span></div>
       </div>
     </section>
