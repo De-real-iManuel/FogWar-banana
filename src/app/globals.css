@@ -240,7 +240,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .benchmark-panel { grid-template-columns: minmax(0, 1.55fr) minmax(310px, .78fr); min-height: 650px; }
 .arena-wrap { padding: 25px 26px 22px; }
 .arena-description { margin-top: 16px; color: #F1EFE7; font-size: 11px; line-height: 1.6; }
-.arena-grid { grid-template-columns: repeat(20, minmax(0, 1fr)); aspect-ratio: 20 / 12; margin-top: 19px; background: #474942; }
+.arena-grid { grid-template-columns: repeat(20, minmax(0, 1fr)); aspect-ratio: 20 / 12; margin-top: 19px; background: var(--obsidian); }
 .arena-cell { min-width: 0; min-height: 0; padding: 0; cursor: pointer; transition: background .16s ease, outline-color .16s ease; }
 .arena-cell.hidden { background-color: rgba(241,239,231,.045); }
 .arena-cell.agent::after { width: 7px; height: 7px; background: #F1EFE7; box-shadow: 0 0 0 3px rgba(139,145,133,.12); }
