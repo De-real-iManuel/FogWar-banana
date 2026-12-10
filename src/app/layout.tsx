@@ -7,12 +7,12 @@ const sans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-sans", weight
 const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "Feint — Make autonomous execution verifiable",
+  title: "Feint | Make autonomous execution verifiable",
   description: "Zero-knowledge verification and adversarial execution infrastructure for autonomous systems.",
   metadataBase: new URL("https://usefeint.com"),
   openGraph: {
     title: "Feint — Make autonomous execution verifiable",
-    description: "Independent evidence for autonomous execution. Without exposing what should remain private.",
+    description: "Independent evidence for autonomous execution without exposing private execution data.",
     url: "https://usefeint.com",
     siteName: "Feint",
     type: "website"
