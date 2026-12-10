@@ -1064,3 +1064,5 @@ button { min-height:44px; min-width:44px; }
 .status-page h1 em, .developers-page h1 em, .auth-art h1 em { color:var(--accent); }
 .auth-panel, .auth-panel h2, .auth-panel label, .auth-panel p,
 .auth-panel footer a { color:var(--obsidian); }
+
+.site-footer .footer-links a:hover, .protocol-section .flow-step.active .flow-index { color:var(--paper); }
