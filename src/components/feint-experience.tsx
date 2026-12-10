@@ -72,7 +72,7 @@ function Marquee() {
           <div className="marquee-track" aria-hidden="true">
             <div className="marquee-group">{items.map((item, index) => <div className="marquee-item" key={item + index}>{item === "Bittensor" ? <Image src="/brand/bittensor-black.png" alt="" width={22} height={22} /> : item === "Rust" ? <Image src="/brand/rust.svg" alt="" width={23} height={23} /> : item === "zkVerify" ? <Image src="/brand/zkverify.svg" alt="" width={24} height={24} /> : <i className="marquee-dot" />}{item}</div>)}</div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );
