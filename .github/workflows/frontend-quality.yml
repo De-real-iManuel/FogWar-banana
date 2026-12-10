@@ -21,3 +21,28 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+      - name: Start production server
+        run: |
+          npm run start > /tmp/feint-next.log 2>&1 &
+          echo $! > /tmp/feint-next.pid
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:3000/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --silent --fail http://127.0.0.1:3000/ > /dev/null
+      - name: Smoke test application routes
+        run: |
+          for route in / /developers /pricing /status /signin /signup; do
+            status=$(curl --silent --output /dev/null --write-out "%{http_code}" "http://127.0.0.1:3000$route")
+            echo "$route $status"
+            test "$status" = "200"
+          done
+      - name: Stop production server
+        if: always()
+        run: |
+          if [ -f /tmp/feint-next.pid ]; then
+            kill "$(cat /tmp/feint-next.pid)" || true
+          fi
