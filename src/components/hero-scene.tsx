@@ -70,7 +70,7 @@ function ProofStack() {
       <group>
         <mesh position={[0, 1.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[3.8, 2.55, 12, 8]} />
-          <meshBasicMaterial color="#a65d43" wireframe transparent opacity={.36} />
+          <meshBasicMaterial color="#85877F" wireframe transparent opacity={.36} />
         </mesh>
         <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[3.8, 2.55, 12, 8]} />
@@ -85,7 +85,7 @@ function ProofStack() {
       {layerPoints.map((layer, layerIndex) => layer.map((point, i) => (
         <mesh key={`layer-${layerIndex}-${i}`} position={point} scale={i % 7 === 0 ? .055 : .027}>
           <octahedronGeometry args={[1, 0]} />
-          <meshBasicMaterial color={layerIndex === 0 ? "#a65d43" : "#666d62"} />
+          <meshBasicMaterial color={layerIndex === 0 ? "#85877F" : "#666d62"} />
         </mesh>
       )))}
 
@@ -118,11 +118,11 @@ function ProofStack() {
       </mesh>
       <mesh position={[0, 0, 0]}>
         <icosahedronGeometry args={[.64, 1]} />
-        <meshBasicMaterial color="#a65d43" wireframe transparent opacity={.13} />
+        <meshBasicMaterial color="#85877F" wireframe transparent opacity={.13} />
       </mesh>
       <mesh rotation={[Math.PI / 2.3, .2, .15]}>
         <torusGeometry args={[2.5, .003, 8, 160]} />
-        <meshBasicMaterial color="#a65d43" transparent opacity={.4} />
+        <meshBasicMaterial color="#85877F" transparent opacity={.4} />
       </mesh>
       <mesh rotation={[Math.PI / 2.1, -.3, .2]}>
         <torusGeometry args={[2.72, .002, 8, 160]} />
@@ -137,7 +137,7 @@ function SceneContents() {
     <>
       <ambientLight intensity={1.15} />
       <pointLight position={[3, 4, 4]} intensity={1.8} color="#f1c0a5" />
-      <pointLight position={[-4, -2, -3]} intensity={.8} color="#a65d43" />
+      <pointLight position={[-4, -2, -3]} intensity={.8} color="#85877F" />
       <ProofStack />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} rotateSpeed={.16} minPolarAngle={Math.PI * .34} maxPolarAngle={Math.PI * .66} />
     </>
