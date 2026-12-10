@@ -707,7 +707,7 @@ body { font-family: var(--font-sans), sans-serif; font-size: 14px; line-height: 
   --mineral: var(--muted);
   --graphite: #2E2D2A;
   --rule: #CFCBC0;
-  --line: 1px solid var(--rule);
+  --line: var(--rule);
 }
 html, body { background: var(--paper); color: var(--obsidian); }
 ::selection { background: var(--accent); color: #FFFFFF; }
