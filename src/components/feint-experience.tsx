@@ -328,6 +328,20 @@ export default function FeintExperience() {
             <div className="usecase-grid">{useCases.map(([number, title, description], i) => <article className="usecase" key={number}><span className="usecase-no">{number} / 0{i + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
           </div>
         </section>
+        <section className="revenue-architecture-section" id="revenue">
+          <div className="container">
+            <div className="revenue-architecture-head">
+              <div><div className="eyebrow">Revenue architecture</div><h2 className="section-heading">Commercial value follows <em>verified work.</em></h2></div>
+              <p>Feint maps each buyer to a measurable unit: proof volume, protocol integrity coverage or a dedicated enterprise guardrail scope.</p>
+            </div>
+            <div className="revenue-architecture-grid">
+              <article><span>01 / USAGE</span><h3>Metered proof API</h3><p>Usage scales with the number of proof requests and verification receipts consumed by agent applications.</p></article>
+              <article><span>02 / NETWORK</span><h3>Protocol anti-Sybil license</h3><p>Subnet and protocol teams pay for behavioural integrity signals and independent participant evaluation.</p></article>
+              <article><span>03 / ENTERPRISE</span><h3>ZK guardrail retainer</h3><p>Dedicated policy constraints, private execution evidence and integration support for production systems.</p></article>
+            </div>
+            <Link className="button-secondary" href="/pricing">Explore pricing and revenue model <ArrowUpRight size={14}/></Link>
+          </div>
+        </section>
         <section className="developer-section" id="developers">
           <div className="container developer-grid"><div><div className="eyebrow">For builders</div><h2>Verification should fit into the <em>systems you already run.</em></h2></div><div className="developer-copy"><p>Feint exposes a clear integration sequence: define the policy or invariant, bind the execution context, generate evidence, and submit a proof for independent verification.</p><div className="developer-steps"><div><b>01</b><strong>Install / connect</strong><span>Choose the integration path for your agent or subnet.</span><em>Integration step</em></div><div><b>02</b><strong>Commit + prove</strong><span>Bind a state transition and produce a proof for the required constraints.</span><em>SDK contract</em></div><div><b>03</b><strong>Verify + consume</strong><span>Check the proof and consume an accepted / rejected result with its receipt.</span><em>Proof interface</em></div></div><p className="developer-note">The developer guide defines the SDK contract, sandbox credential format, proof payload and verifier response for integration teams.</p><a className="button-secondary" href="mailto:hello@usefeint.com?subject=Feint%20developer%20integration">Request developer access <ArrowUpRight size={14} /></a></div></div>
         </section>
