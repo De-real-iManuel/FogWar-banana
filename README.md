@@ -65,6 +65,19 @@ npm run build
 
 Obsidian / Bone / Signal / Oxidized Copper / Mineral / Graphite. Editorial typography, architectural rules, asymmetric layouts, restrained motion and reduced-motion-aware WebGL rendering.
 
+
+## Design system
+
+The frontend follows a deliberately restrained editorial system rather than a generic SaaS template:
+
+- **Display:** Space Grotesk, 500–600; responsive 54–86px headlines, approximately 0.98 line-height and tight negative tracking.
+- **Body:** IBM Plex Sans, 400–500; 14–16px with generous 1.7–1.85 line-height.
+- **Technical labels:** IBM Plex Mono, 400–500; 9–12px uppercase metadata.
+- **Tokens:** ink `#171A16`, paper `#F1EFE7`, signal accent `#E76543`, muted `#85877F`, rule `#D5D2C8`.
+- **Composition:** 12-column asymmetric hero, variable section widths and density, editorial split layouts and squared-off technical panels.
+- **Motion:** one staggered hero reveal (80ms stagger, 600ms, `cubic-bezier(0.22, 1, 0.36, 1)`) and a compacting sticky navigation after 48px scroll. Reduced-motion preferences are respected.
+- **Visual restraint:** no gradients, no fake customer logos, no invented telemetry, and no decorative animation that competes with the product evidence.
+
 ## Repository scope
 
 This repository contains the public-facing Feint frontend. It is not a substitute for the subnet neuron, validator implementation, scoring equation, proof circuits or production verifier. Link those operator repositories and technical documents here once their canonical public URLs are available.
