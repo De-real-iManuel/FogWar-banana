@@ -148,7 +148,7 @@ export default function HeroScene() {
   const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 720px)").matches;
   return (
     <Canvas camera={{ position: [0, 0, 6.8], fov: 38 }} dpr={mobile ? [1, 1.1] : [1, 1.35]} gl={{ antialias: !mobile, alpha: true, powerPreference: "low-power" }} fallback={<div className="scene-fallback">EXECUTION → COMMITMENT → VERIFICATION</div>}>
-      <color attach="background" args={["#e9e5dc"]} />
+      <color attach="background" args={["#F1EFE7"]} />
       <Suspense fallback={null}><SceneContents /></Suspense>
     </Canvas>
   );
